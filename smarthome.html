@@ -19,20 +19,22 @@
   <!-- Bouton pour passer du mode sombre au mode clair -->
   <button id="bouton-theme" type="button">Mode clair</button>
 
-  <!-- Les 3 bulles : les id servent au JavaScript -->
-  <div class="bulle" id="bulle-mouvement">
-    <p class="label">Mouvement</p>
-    <p class="valeur" id="mouvement">--</p>
-  </div>
+  <div class="grid-bulle">
+      <!-- Les 3 bulles : les id servent au JavaScript -->
+    <div class="bulle" id="bulle-mouvement">
+      <p class="label">Mouvement</p>
+      <p class="valeur" id="mouvement">--</p>
+    </div>
 
-  <div class="bulle" id="bulle-hum">
-    <p class="label">Humidité</p>
-    <p class="valeur"><span id="hum">--</span><span class="unite">%</span></p>
-  </div>
+    <div class="bulle" id="bulle-hum">
+      <p class="label">Humidité</p>
+      <p class="valeur"><span id="hum">--</span><span class="unite">%</span></p>
+    </div>
 
-  <div class="bulle" id="bulle-temp">
-    <p class="label">Température</p>
-    <p class="valeur"><span id="temp">--</span><span class="unite">°C</span></p>
+    <div class="bulle" id="bulle-temp">
+      <p class="label">Température</p>
+      <p class="valeur"><span id="temp">--</span><span class="unite">°C</span></p>
+    </div>
   </div>
 
 </body>

@@ -87,8 +87,11 @@ h1 {
 #bouton-theme:hover { border-color: var(--texte-doux); }
 
 /* ===== Les bulles ===== */
+.grid-bulle {
+  grid-template-columns: 2;
+}
+
 .bulle {
-  position: absolute;
   transform: translate(-50%, -50%);
   width: 24vmin;
   height: 24vmin;
@@ -118,12 +121,6 @@ h1 {
   color: var(--texte-doux);
   margin-left: 0.3vmin;
 }
-
-/* Position des bulles : les 3 cote a cote, centrees verticalement */
-#bulle-temp      { left: 25%; top: 50%; }
-#bulle-hum       { left: 50%; top: 50%; }
-#bulle-mouvement { left: 75%; top: 50%; }
-
 /* Etat "alerte" : quand un mouvement est detecte */
 .bulle.actif {
   border-color: var(--rouge);
