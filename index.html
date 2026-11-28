@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js"></script>
+  <script src="script.js" defer></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>Smart Home</h1>
+    <p id="statut">Hors ligne</p>
+  </header>
+
+  <!-- Bouton pour passer du mode sombre au mode clair -->
+  <button id="bouton-theme" type="button">Mode clair</button>
+
+  <main class="grid-parent">
+
+    <!-- Colonne de gauche : les 3 bulles (les id servent au JavaScript) -->
+    <div class="grid-bulle">
+      <div class="bulle" id="bulle-mouvement">
+        <p class="label">Mouvement</p>
+        <p class="valeur" id="mouvement">--</p>
+      </div>
+
+      <div class="bulle" id="bulle-hum">
+        <p class="label">Humidité</p>
+        <p class="valeur"><span id="hum">--</span><span class="unite">%</span></p>
+      </div>
+
+      <div class="bulle" id="bulle-temp">
+        <p class="label">Température</p>
+        <p class="valeur"><span id="temp">--</span><span class="unite">°C</span></p>
+      </div>
+    </div>
+
+    <!-- Colonne de droite : le centre de controle
+         Chaque toggle a son data-sujet : le sujet MQTT "bastien-smarthome/<data-sujet>" -->
+    <section class="panel-control">
+      <h2>Centre de contrôle</h2>
+
+      <label class="controle">
+        <span class="controle-texte">
+          <span class="controle-nom">Lumière 1</span>
+          <span class="controle-etat">Éteinte</span>
+        </span>
+        <input type="checkbox" class="toggle" data-sujet="lumiere">
+      </label>
+
+      <label class="controle">
+        <span class="controle-texte">
+          <span class="controle-nom">Lumière 2</span>
+          <span class="controle-etat">Éteinte</span>
+        </span>
+        <input type="checkbox" class="toggle" data-sujet="lumiere2">
+      </label>
+
+      <label class="controle">
+        <span class="controle-texte">
+          <span class="controle-nom">Lumière 3</span>
+          <span class="controle-etat">Éteinte</span>
+        </span>
+        <input type="checkbox" class="toggle" data-sujet="lumiere3">
+      </label>
+    </section>
+
+  </main>
+
+</body>
+</html>

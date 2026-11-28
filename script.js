@@ -27,6 +27,15 @@ const temp = document.getElementById("temp");
 const hum = document.getElementById("hum");
 const mouvement = document.getElementById("mouvement");
 const bulleMouvement = document.getElementById("bulle-mouvement");
+const toggles = document.querySelectorAll(".toggle[data-sujet]");
+
+// Met a jour l'affichage d'un toggle (sans rien envoyer)
+function afficherToggle(toggle, allume) {
+  const etat = toggle.closest(".controle").querySelector(".controle-etat");
+  toggle.checked = allume;
+  etat.textContent = allume ? "Allumée" : "Éteinte";
+  etat.classList.toggle("allume", allume);
+}
 
 // ===== 2. Connexion au broker =====
 // Le navigateur ne parle pas MQTT "brut" comme l'ESP32 (port 1883) :
@@ -48,6 +57,17 @@ client.on("offline", () => {
   statut.classList.remove("en-ligne");
 });
 
+// ===== 4 bis. Quand on clique sur le toggle : on envoie l'ordre a l'ESP32 =====
+// "1" = allumer, "0" = eteindre. retain: true -> le broker garde le dernier etat,
+// donc une page ouverte plus tard (ou l'ESP32 qui redemarre) le recoit aussi.
+toggles.forEach((toggle) => {
+  toggle.addEventListener("change", () => {
+    const allume = toggle.checked;
+    afficherToggle(toggle, allume);
+    client.publish("bastien-smarthome/" + toggle.dataset.sujet, allume ? "1" : "0", { retain: true });
+  });
+});
+
 // ===== 5. A chaque message recu =====
 client.on("message", (sujet, message) => {
   const valeur = message.toString(); // le message arrive en octets -> on le met en texte
@@ -59,6 +79,13 @@ client.on("message", (sujet, message) => {
   if (sujet === "bastien-smarthome/hum") {
     hum.textContent = Math.round(parseFloat(valeur)); // 46.00 -> 46
   }
+
+  // Synchronise le bon toggle entre plusieurs ecrans
+  toggles.forEach((toggle) => {
+    if (sujet === "bastien-smarthome/" + toggle.dataset.sujet) {
+      afficherToggle(toggle, valeur === "1");
+    }
+  });
 
   if (sujet === "bastien-smarthome/mouvement") {
     if (valeur === "1") {

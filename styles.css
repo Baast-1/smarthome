@@ -12,6 +12,7 @@
   --bulle-2: #0c0d10;
   --bulle-contour: rgba(255, 255, 255, 0.18);
   --rouge: #ff2a2a;
+  --blanc: whitesmoke;
 }
 
 /* Mode clair : on change seulement les valeurs des variables */
@@ -25,6 +26,7 @@
   --bulle-2: #eceef2;
   --bulle-contour: rgba(0, 0, 0, 0.15);
   --rouge: #e01515;
+  --blanc: whitesmoke;
 }
 
 body {
@@ -86,15 +88,110 @@ h1 {
 }
 #bouton-theme:hover { border-color: var(--texte-doux); }
 
-/* ===== Les bulles ===== */
-.grid-bulle {
-  grid-template-columns: 2;
+
+/* ===== Mise en page : 2 colonnes au milieu de l'ecran ===== */
+.grid-parent {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: auto auto;   /* bulles | centre de controle */
+  justify-content: center;            /* le tout au milieu horizontalement */
+  align-items: center;                /* ... et verticalement */
+  gap: 10vmin;
+  padding: 12vh 5vw 4vh;              /* laisse de la place a l'en-tete */
 }
 
+/* ===== Les bulles : une colonne ===== */
+.grid-bulle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3vmin;
+}
+
+/* ===== Centre de controle ===== */
+.panel-control {
+  width: min(360px, 40vw);
+  padding: 2rem;
+  border: 1px solid var(--bulle-contour);
+  border-radius: 24px;
+  background: linear-gradient(160deg, var(--bulle-1) 0%, var(--bulle-2) 100%);
+}
+.panel-control h2 {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  margin-bottom: 1.5rem;
+}
+
+/* Une ligne : nom + etat a gauche, toggle a droite */
+.controle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--bulle-contour);
+  cursor: pointer;
+}
+.controle-texte { display: flex; flex-direction: column; gap: 0.3rem; }
+.controle-nom { font-size: 1rem; }
+.controle-etat {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--texte-eteint);
+}
+.controle-etat.allume { color: var(--rouge); }
+
+/* Le toggle : une case a cocher redessinee en interrupteur */
+.toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--bulle-contour);
+  background: var(--bulle-2);
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--texte-doux);
+  transition: transform 0.25s, background 0.25s;
+}
+.toggle:checked {
+  background: var(--rouge);
+  border-color: var(--rouge);
+  box-shadow: 0 0 14px rgba(255, 42, 42, 0.45);
+}
+.toggle:checked::after {
+  transform: translateX(22px);
+  background: #fff;
+}
+.toggle:focus-visible { outline: 2px solid var(--texte); outline-offset: 3px; }
+
+/* Petit ecran (telephone) : on empile les 2 colonnes */
+@media (max-width: 640px) {
+  body { height: auto; overflow: auto; }
+  .grid-parent { grid-template-columns: 1fr; height: auto; padding-top: 18vh; justify-items: center; }
+  .panel-control { width: 100%; }
+}
+
+/* ===== Les bulles ===== */
 .bulle {
-  transform: translate(-50%, -50%);
-  width: 24vmin;
-  height: 24vmin;
+  width: 22vmin;
+  height: 22vmin;
   border-radius: 50%;
   border: 1px solid var(--bulle-contour);
   background: radial-gradient(circle at 35% 30%, var(--bulle-1) 0%, var(--bulle-2) 75%);
