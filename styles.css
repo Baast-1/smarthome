@@ -1,0 +1,131 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===== Les couleurs du theme ===== */
+/* Mode sombre (par defaut) */
+:root {
+  --fond-1: #15171c;
+  --fond-2: #08090b;
+  --texte: #e8e8ea;
+  --texte-doux: #8a8d94;
+  --texte-eteint: #6b6e75;
+  --bulle-1: #1d2026;
+  --bulle-2: #0c0d10;
+  --bulle-contour: rgba(255, 255, 255, 0.18);
+  --rouge: #ff2a2a;
+}
+
+/* Mode clair : on change seulement les valeurs des variables */
+:root[data-theme="light"] {
+  --fond-1: #ffffff;
+  --fond-2: #e4e6eb;
+  --texte: #1b1d22;
+  --texte-doux: #5c5f66;
+  --texte-eteint: #8a8d94;
+  --bulle-1: #ffffff;
+  --bulle-2: #eceef2;
+  --bulle-contour: rgba(0, 0, 0, 0.15);
+  --rouge: #e01515;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 30% 50%, var(--fond-1) 0%, var(--fond-2) 70%);
+  color: var(--texte);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ===== En-tete ===== */
+header {
+  position: absolute;
+  top: 4vh;
+  left: 5vw;
+  z-index: 2;
+}
+h1 {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+}
+#statut {
+  margin-top: 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--texte-eteint);
+}
+#statut::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background: var(--texte-eteint);
+  vertical-align: middle;
+}
+#statut.en-ligne { color: var(--texte); }
+#statut.en-ligne::before { background: var(--rouge); box-shadow: 0 0 8px var(--rouge); }
+
+/* ===== Bouton clair / sombre ===== */
+#bouton-theme {
+  position: absolute;
+  top: 4vh;
+  right: 5vw;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--bulle-contour);
+  border-radius: 999px;
+  background: var(--bulle-1);
+  color: var(--texte);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+#bouton-theme:hover { border-color: var(--texte-doux); }
+
+/* ===== Les bulles ===== */
+.bulle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 24vmin;
+  height: 24vmin;
+  border-radius: 50%;
+  border: 1px solid var(--bulle-contour);
+  background: radial-gradient(circle at 35% 30%, var(--bulle-1) 0%, var(--bulle-2) 75%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.label {
+  font-size: 1.4vmin;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  margin-bottom: 1.2vmin;
+}
+.valeur {
+  font-size: 5.5vmin;
+  font-weight: 300;
+}
+.unite {
+  font-size: 2vmin;
+  color: var(--texte-doux);
+  margin-left: 0.3vmin;
+}
+
+/* Position des bulles : les 3 cote a cote, centrees verticalement */
+#bulle-temp      { left: 25%; top: 50%; }
+#bulle-hum       { left: 50%; top: 50%; }
+#bulle-mouvement { left: 75%; top: 50%; }
+
+/* Etat "alerte" : quand un mouvement est detecte */
+.bulle.actif {
+  border-color: var(--rouge);
+  box-shadow: 0 0 30px rgba(255, 42, 42, 0.45), inset 0 0 20px rgba(255, 42, 42, 0.15);
+}

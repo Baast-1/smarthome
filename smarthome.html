@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js"></script>
+  <script src="script.js" defer></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>Smart Home</h1>
+    <p id="statut">Hors ligne</p>
+  </header>
+
+  <!-- Bouton pour passer du mode sombre au mode clair -->
+  <button id="bouton-theme" type="button">Mode clair</button>
+
+  <!-- Les 3 bulles : les id servent au JavaScript -->
+  <div class="bulle" id="bulle-mouvement">
+    <p class="label">Mouvement</p>
+    <p class="valeur" id="mouvement">--</p>
+  </div>
+
+  <div class="bulle" id="bulle-hum">
+    <p class="label">Humidité</p>
+    <p class="valeur"><span id="hum">--</span><span class="unite">%</span></p>
+  </div>
+
+  <div class="bulle" id="bulle-temp">
+    <p class="label">Température</p>
+    <p class="valeur"><span id="temp">--</span><span class="unite">°C</span></p>
+  </div>
+
+</body>
+</html>
